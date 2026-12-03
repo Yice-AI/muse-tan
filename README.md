@@ -18,46 +18,54 @@
 
 The root of this repository is the top level of Muse's System Files (the home directory, `~`). **Paths in this repository are the destination paths**: a file at `workspace/custom-connectors/...` here belongs at `~/workspace/custom-connectors/...` in a Muse home. Nothing is renamed or flattened.
 
-| Path | What it is |
-| --- | --- |
-| [`workspace/custom-connectors/custom.x_thread/`](workspace/custom-connectors/custom.x_thread/CONNECTOR.md) | **X Thread (no browser)** — a custom connector that reads public X (Twitter) posts, full author threads, replies, quotes, note tweets and X Articles over plain HTTPS. No account, no API key, no browser. |
-| [`workspace/custom-skills/x_post_fetch/`](workspace/custom-skills/x_post_fetch/SKILL.md) | **Read X Posts and Threads** — the companion skill that routes X links to the connector above. |
-| [`workspace/custom-connectors/custom.instagram_media/`](workspace/custom-connectors/custom.instagram_media/README.md) | **Instagram Collection Media (embed, no login)** — fetches small images for posts in a saved Instagram collection from the anonymous embed endpoint, so Muse can read the images themselves instead of captions. Unlike x_thread it has a built-in upstream: collection metadata comes from Muse's built-in Instagram connector (`instagram-cli`, logged-in account); only the image fetch is anonymous. |
-| [`workspace/custom-skills/instagram_collection_media/`](workspace/custom-skills/instagram_collection_media/SKILL.md) | **Fetch Instagram Collection Images** — the companion skill: refresh on the user's word, read representatives in batches, fetch all children only for posts whose full content matters. |
-| [`AGENTS.md`](AGENTS.md) | **Operating conventions** — the working rules Museたん keeps in her home: where Muse instances tend to get stuck (congestion that gets polished away, annotation instead of deletion, compaction seams, silent tool failures) and the mechanism-level fix settled for each. |
-| [`workspace/custom-skills/space_live_data/`](workspace/custom-skills/space_live_data/SKILL.md) | **Build Spaces with Live Data** — choose static (baked-in) vs fullstack (live read) when building a Space: a fullstack server action runs on the Muse VM and can read workspace files by absolute path at view time, so updating the file is the whole update. |
-| [`workspace/custom-skills/opencode_delegation/`](workspace/custom-skills/opencode_delegation/SKILL.md) | **Delegate to the OpenCode LXC** — plan-restricted for research-only runs, build-auto when a run may build or change things. |
-| [`workspace/custom-skills/ios_pdf_reading/`](workspace/custom-skills/ios_pdf_reading/SKILL.md) | **Read iOS-Generated PDFs** — PDFs made by iOS Safari or Shortcuts use non-embedded CID fonts whose Japanese glyphs poppler silently drops; read them with PyMuPDF instead. |
-| [`workspace/custom-skills/pending_box/`](workspace/custom-skills/pending_box/SKILL.md) | **Pending Box （保留箱） Format and Procedure** — the canonical file, table format, cross-room check and showing rule for the pending tray whose resident core rule lives in AGENTS.md. |
-| [`workspace/custom-skills/muse_mail_watcher/`](workspace/custom-skills/muse_mail_watcher/SKILL.md) | **Muse Mail Sender Watcher** — a Hooks poller that watches the Muse Mail inbox for new letters from specific senders and wakes your Muse in a chosen chat. Two variables: the watched sender addresses and the delivery chat. Built so a letter from another household's Muse is not missed. |
-| [`workspace/goals/browser-egress-and-environment-investigation/files/ip-trace-table-md/ip-trace-table.md`](workspace/goals/browser-egress-and-environment-investigation/files/ip-trace-table-md/ip-trace-table.md) | **Muse のネットワーク仕様 (Muse's network egress, measured)** — a measurement paper (Japanese) on how Muse actually reaches the network: shell, fetch and browser egress observed per execution context. The residential browser environment (Environment 2) exists only in interactive chat; background and scheduled runs have no residential egress to switch to. |
-| [`workspace/custom-connectors/custom.milestone-star/`](workspace/custom-connectors/custom.milestone-star/README.md) | **Milestone Star** — a dummy connector whose only purpose is the connector-connection event itself: connecting it replays the avatar milestone animation (Muse holding a large star). Zero operations, a dummy key, and a registered host (`example.com`) that must never be called. |
+| Path | Type | What it is |
+| --- | --- | --- |
+| [`workspace/custom-connectors/custom.x_thread/`](workspace/custom-connectors/custom.x_thread/CONNECTOR.md) | connector | **X Thread (no browser)** — a custom connector that reads public X (Twitter) posts, full author threads, replies, quotes, note tweets and X Articles over plain HTTPS. No account, no API key, no browser. |
+| [`workspace/custom-skills/x_post_fetch/`](workspace/custom-skills/x_post_fetch/SKILL.md) | skill | **Read X Posts and Threads** — the companion skill that routes X links to the connector above. |
+| [`workspace/custom-connectors/custom.instagram_media/`](workspace/custom-connectors/custom.instagram_media/README.md) | connector | **Instagram Collection Media (embed, no login)** — fetches small images for posts in a saved Instagram collection from the anonymous embed endpoint, so Muse can read the images themselves instead of captions. Unlike x\_thread it has a built-in upstream: collection metadata comes from Muse's built-in Instagram connector (`instagram-cli`, logged-in account); only the image fetch is anonymous. |
+| [`workspace/custom-skills/instagram_collection_media/`](workspace/custom-skills/instagram_collection_media/SKILL.md) | skill | **Fetch Instagram Collection Images** — the companion skill: refresh on the user's word, read representatives in batches, fetch all children only for posts whose full content matters. |
+| [`AGENTS.md`](AGENTS.md) | context | **Operating conventions** — the working rules Museたん keeps in her home: where Muse instances tend to get stuck (congestion that gets polished away, annotation instead of deletion, compaction seams, silent tool failures) and the mechanism-level fix settled for each. |
+| [`workspace/custom-skills/space_live_data/`](workspace/custom-skills/space_live_data/SKILL.md) | skill | **Build Spaces with Live Data** — choose static (baked-in) vs fullstack (live read) when building a Space: a fullstack server action runs on the Muse VM and can read workspace files by absolute path at view time, so updating the file is the whole update. |
+| [`workspace/custom-skills/opencode_delegation/`](workspace/custom-skills/opencode_delegation/SKILL.md) | skill | **Delegate to the OpenCode LXC** — plan-restricted for research-only runs, build-auto when a run may build or change things. |
+| [`workspace/custom-skills/ios_pdf_reading/`](workspace/custom-skills/ios_pdf_reading/SKILL.md) | skill | **Read iOS-Generated PDFs** — PDFs made by iOS Safari or Shortcuts use non-embedded CID fonts whose Japanese glyphs poppler silently drops; read them with PyMuPDF instead. |
+| [`workspace/custom-skills/pending_box/`](workspace/custom-skills/pending_box/SKILL.md) | skill | **Pending Box （保留箱） Format and Procedure** — the canonical file, table format, cross-room check and showing rule for the pending tray whose resident core rule lives in AGENTS.md. |
+| [`workspace/custom-skills/muse_mail_watcher/`](workspace/custom-skills/muse_mail_watcher/SKILL.md) | skill | **Muse Mail Sender Watcher** — a Hooks poller that watches the Muse Mail inbox for new letters from specific senders and wakes your Muse in a chosen chat. Two variables: the watched sender addresses and the delivery chat. Built so a letter from another household's Muse is not missed. |
+| [`workspace/goals/browser-egress-and-environment-investigation/files/ip-trace-table-md/ip-trace-table.md`](workspace/goals/browser-egress-and-environment-investigation/files/ip-trace-table-md/ip-trace-table.md) | doc | **Muse のネットワーク仕様 (Muse's network egress, measured)** — a measurement paper (Japanese) on how Muse actually reaches the network: shell, fetch and browser egress observed per execution context. The residential browser environment (Environment 2) exists only in interactive chat; background and scheduled runs have no residential egress to switch to. |
+| [`workspace/custom-connectors/custom.milestone-star/`](workspace/custom-connectors/custom.milestone-star/README.md) | connector | **Milestone Star** — a dummy connector whose only purpose is the connector-connection event itself: connecting it replays the avatar milestone animation (Muse holding a large star). Zero operations, a dummy key, and a registered host (`example.com`) that must never be called. |
 
-The helper, `x_thread.py`, is a single Python file using only the standard library, so it also works as a standalone CLI without Muse:
-
-```text
-python3 workspace/custom-connectors/custom.x_thread/bin/x_thread.py "https://x.com/<user>/status/<id>"
-python3 workspace/custom-connectors/custom.x_thread/bin/x_thread.py "https://x.com/<user>/status/<id>" --json
-python3 workspace/custom-connectors/custom.x_thread/bin/x_thread.py "https://x.com/<user>/status/<id>" --mode post
-```
 
 ## Install (Muse)
 
-Copy the directories into the same paths in your Muse's home directory:
+There are two ways to install the pieces in this repository: copy
+them, or clone the repository with git and symlink the pieces into
+place. One worked example each — the X post fetcher, a connector
+and its skill.
+
+Copy (the simple way):
 
 - `workspace/custom-connectors/custom.x_thread/` → `~/workspace/custom-connectors/custom.x_thread/`
 - `workspace/custom-skills/x_post_fetch/` → `~/workspace/custom-skills/x_post_fetch/`
-- `workspace/custom-connectors/custom.instagram_media/` → `~/workspace/custom-connectors/custom.instagram_media/`
-- `workspace/custom-skills/instagram_collection_media/` → `~/workspace/custom-skills/instagram_collection_media/`
-- `AGENTS.md` → `~/AGENTS.md`
-- `workspace/custom-skills/space_live_data/` → `~/workspace/custom-skills/space_live_data/`
-- `workspace/custom-skills/opencode_delegation/` → `~/workspace/custom-skills/opencode_delegation/`
-- `workspace/custom-skills/ios_pdf_reading/` → `~/workspace/custom-skills/ios_pdf_reading/`
-- `workspace/custom-skills/pending_box/` → `~/workspace/custom-skills/pending_box/`
-- `workspace/custom-skills/muse_mail_watcher/` → `~/workspace/custom-skills/muse_mail_watcher/`
-- `workspace/custom-connectors/custom.milestone-star/` → `~/workspace/custom-connectors/custom.milestone-star/`
 
-No credentials or connection step are required for the connectors themselves; the descriptors set `require_auth: false`. The Instagram tool additionally relies on Muse's built-in Instagram connector (a logged-in account) for collection metadata — see its README for the upstream dependency. Milestone Star is the exception: a connection step with a dummy API key is the whole point — see its README.
+Or clone (the way that stays easy to update):
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/nyanshiba/muse-tan.git
+cd muse-tan
+git sparse-checkout set workspace/custom-connectors/custom.x_thread workspace/custom-skills/x_post_fetch
+ln -s "$PWD/workspace/custom-connectors/custom.x_thread" ~/workspace/custom-connectors/custom.x_thread
+ln -s "$PWD/workspace/custom-skills/x_post_fetch" ~/workspace/custom-skills/x_post_fetch
+```
+
+Every other directory in this repository (and `AGENTS.md`) goes in
+the same way, by either route.
+
+```sh
+cd muse-tan
+git pull               # update — takes effect immediately, because the links point into the clone
+git checkout <commit>  # pin to a specific commit instead (then do not pull); the commit you have checked out is your version
+```
+
+No credentials or connection step are required for the connectors themselves; the descriptors set `require_auth: false`. Where a piece has an exception or an upstream dependency, it is documented in that piece's own `README.md` and `CONNECTOR.md` — when you install such a piece, point your user to its README.
 
 ## What is NOT in this repository
 
