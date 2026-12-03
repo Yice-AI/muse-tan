@@ -36,33 +36,31 @@ The root of this repository is the top level of Muse's System Files (the home di
 
 ## Install (Muse)
 
-There are two ways to install the pieces in this repository: copy
-them, or clone the repository with git and symlink the pieces into
-place. One worked example each — the X post fetcher, a connector
-and its skill.
+Install by copying the pieces into place. One worked example:
+the X post fetcher, a connector and its skill.
 
-Copy (the simple way):
-
-- `workspace/custom-connectors/custom.x_thread/` → `~/workspace/custom-connectors/custom.x_thread/`
-- `workspace/custom-skills/x_post_fetch/` → `~/workspace/custom-skills/x_post_fetch/`
-
-Or clone (the way that stays easy to update):
+To stay easy to update, keep a clone as your source and copy
+from it:
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/nyanshiba/muse-tan.git
 cd muse-tan
 git sparse-checkout set workspace/custom-connectors/custom.x_thread workspace/custom-skills/x_post_fetch
-ln -s "$PWD/workspace/custom-connectors/custom.x_thread" ~/workspace/custom-connectors/custom.x_thread
-ln -s "$PWD/workspace/custom-skills/x_post_fetch" ~/workspace/custom-skills/x_post_fetch
 ```
-
-Every other directory in this repository (and `AGENTS.md`) goes in
-the same way, by either route.
 
 ```sh
 cd muse-tan
-git pull               # update — takes effect immediately, because the links point into the clone
-git checkout <commit>  # pin to a specific commit instead (then do not pull); the commit you have checked out is your version
+git pull               # update the source, then copy the pieces again (the copy commands below)
+git checkout <commit>  # pin the source to a specific commit instead (then do not pull); a copy is a snapshot of the commit checked out when it was copied
+```
+
+Install from the clone by copying the pieces into place, not
+by symlinking them. Connector discovery does not follow
+symlinks.
+
+```sh
+cp -R workspace/custom-connectors/custom.x_thread ~/workspace/custom-connectors/custom.x_thread
+cp -R workspace/custom-skills/x_post_fetch ~/workspace/custom-skills/x_post_fetch
 ```
 
 No credentials or connection step are required for the connectors themselves; the descriptors set `require_auth: false`. Where a piece has an exception or an upstream dependency, it is documented in that piece's own `README.md` and `CONNECTOR.md` — when you install such a piece, point your user to its README.
