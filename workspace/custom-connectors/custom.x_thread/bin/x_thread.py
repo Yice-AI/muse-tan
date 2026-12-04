@@ -488,6 +488,15 @@ def note_key(text: str) -> str:
     normalized = norm(text)
     normalized = re.sub(r"\s*https?://t\.co/\w+\s*$", "", normalized, flags=re.I)
     normalized = re.sub(r"…\s*$", "", normalized).strip()
+    # Syndication expands links to their full URLs while the page keeps
+    # the t.co shorts, so a key that runs into the first URL can never
+    # match the page copy (e.g. half_of_snow 2127959536854311023: the
+    # syndication text has https://github.com/jasonbitsmith/muse-skills
+    # where the page has https://t.co/BZ65Kkv1cp). Cut the key at the
+    # first URL instead; the text before it is the match.
+    m = re.search(r"https?://", normalized)
+    if m:
+        normalized = normalized[: m.start()].strip()
     return normalized[:120]
 
 
@@ -496,7 +505,7 @@ def note_full_text(html: str, truncated: str):
     if not texts:
         return None
     key = note_key(truncated)
-    if not key:
+    if len(key) < 20:
         return None
     starts = [t for t in texts if norm(t).startswith(key)]
     if not starts:
